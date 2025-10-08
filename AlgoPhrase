@@ -1,0 +1,41 @@
+Algorithme AnalysePhrase
+Variables :
+    caractere : caractère
+    longueur, nbMots, nbVoyelles : entier
+    precedentEspace : booléen
+
+Début
+    longueur ← 0
+    nbMots ← 0
+    nbVoyelles ← 0
+    precedentEspace ← VRAI   // au début, avant le premier mot
+
+    Ecrire("Saisir une phrase se terminant par un point : ")
+
+    Lire(caractere)
+    TantQue caractere ≠ '.'
+        longueur ← longueur + 1
+
+        // Déterminer s'il s'agit d'une voyelle (minuscule ou majuscule)
+        Si caractere ∈ {'a','e','i','o','u','y','A','E','I','O','U','Y'} Alors
+            nbVoyelles ← nbVoyelles + 1
+        FinSi
+
+        // Compter les mots
+        Si caractere = ' ' Alors
+            precedentEspace ← VRAI
+        Sinon
+            Si precedentEspace = VRAI Alors
+                nbMots ← nbMots + 1
+                precedentEspace ← FAUX
+            FinSi
+        FinSi
+
+        Lire(caractere)
+    FinTantQue
+
+    // Affichage des résultats
+    Ecrire("Longueur de la phrase : ", longueur)
+    Ecrire("Nombre de mots : ", nbMots)
+    Ecrire("Nombre de voyelles : ", nbVoyelles)
+Fin
